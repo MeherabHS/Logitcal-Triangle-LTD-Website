@@ -277,16 +277,16 @@ export const clients: Client[] = [
 
   {
     id: "ispahani",
-    name: "Ispahani",
-    shortName: "Ispahani",
-    sector: "Corporate",
+    name: "Ispahani Islamia Eye Institute and Hospital",
+    shortName: "Ispahani Eye Hospital",
+    sector: "Healthcare",
     logo: "/assets/clients/ispahani.jpeg",
     fallback: "IS",
     fallbackColor: "#00695C",
     active: true,
     priority: 17,
-    description: "Commercial and enterprise operations",
-    projectType: "Enterprise Systems",
+    description: "Eye hospital systems",
+    projectType: "Healthcare Systems",
   },
 
   {
