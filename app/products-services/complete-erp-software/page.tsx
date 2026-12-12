@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ArrowRight,
-  Database,
-  Users,
-  BarChart3,
-  ShoppingCart,
-  Factory,
-  DollarSign,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+
+import PageHero from "@/components/page/PageHero";
+import SectionHead from "@/components/page/SectionHead";
+import Cta from "@/components/home/Cta";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
@@ -20,287 +15,218 @@ export const metadata: Metadata = {
     "One ERP for HR and payroll, accounts, purchase, inventory, production and sales. Built in Dhaka and tested by IIT, University of Dhaka.",
 };
 
-
-function ServiceImage({
-  src = "/assets/services/erp.jpg",
-  alt,
-  height = "h-64",
-  priority = false,
-}: {
-  src?: string;
-  alt: string;
-  height?: string;
-  priority?: boolean;
-}) {
-  return (
-    <div className={`relative w-full ${height} rounded-xl overflow-hidden`}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        className="object-cover"
-        sizes="(max-width: 768px) 100vw, 50vw"
-      />
-    </div>
-  );
-}
-
+// The same seven modules the homepage lists
 const modules = [
-  { icon: Users, title: "HRM & Payroll", desc: "Employee records, attendance, leave management, payroll processing and salary disbursement with full audit trails." },
-  { icon: DollarSign, title: "Financial Accounts", desc: "General ledger, accounts payable/receivable, bank reconciliation, financial reporting and tax management." },
-  { icon: ShoppingCart, title: "Purchase & Inventory", desc: "Purchase orders, supplier management, goods receipt, stock tracking, warehouse management and reorder alerts." },
-  { icon: BarChart3, title: "Commercial Management", desc: "Sales orders, customer management, pricing, discounts, export documentation and commercial reporting." },
-  { icon: Factory, title: "Production Management", desc: "Bill of materials, production planning, work orders, quality control and manufacturing cost tracking." },
-  { icon: Database, title: "Sales Management", desc: "Sales pipeline, invoicing, delivery management, customer accounts and revenue analytics." },
+  { title: "HR & payroll", text: "Employee records, attendance, leave, payroll processing and salary disbursement, with full audit trails." },
+  { title: "Financial accounts", text: "General ledger, payables and receivables, bank reconciliation, financial reports and tax." },
+  { title: "Purchase", text: "Purchase orders, supplier records and goods received." },
+  { title: "Inventory", text: "Stock levels across warehouses, transfers and reorder alerts, so nothing runs out unnoticed." },
+  { title: "Commercial", text: "Customer records, pricing and discounts, export documents and commercial reports." },
+  { title: "Production", text: "Bills of materials, production plans, work orders, quality checks and manufacturing costs." },
+  { title: "Sales", text: "Sales pipeline, invoices, deliveries, customer accounts and revenue reports." },
 ];
 
-const challenges = [
-  "Disconnected spreadsheets and siloed departmental data",
-  "Manual payroll and HR processes prone to errors",
-  "Lack of real-time inventory visibility across warehouses",
-  "Difficulty generating consolidated financial reports",
-  "No centralised production planning and tracking",
-  "Compliance and audit trail gaps in financial operations",
+const problems = [
+  "Each department keeps its own spreadsheets, and the numbers never quite agree",
+  "Payroll and HR are done by hand, and mistakes cost time every month",
+  "Nobody can see stock levels across warehouses without phoning around",
+  "Month-end reports take days of copying figures between files",
+  "Production is planned on whiteboards and tracked from memory",
+  "Auditors ask for a trail the current system can't show",
 ];
 
 const industries = [
-  "Apparel & Garment Manufacturing",
-  "Pharmaceutical Companies",
-  "Healthcare Organisations",
-  "Educational Institutions",
-  "NGOs & Development Organisations",
-  "Retail & Distribution Companies",
-  "Construction & Real Estate",
-  "Corporate Enterprises",
+  "Apparel and garment manufacturing",
+  "Pharmaceutical companies",
+  "Healthcare organisations",
+  "Educational institutions",
+  "NGOs and development organisations",
+  "Retail and distribution",
+  "Construction and real estate",
+  "Corporate head offices",
 ];
 
-const implementation = [
-  { step: "01", title: "Requirement Analysis", desc: "Our team conducts structured workshops to map your existing workflows, data structures and reporting needs." },
-  { step: "02", title: "System Configuration", desc: "We configure the ERP modules to match your organisational structure, chart of accounts and operational processes." },
-  { step: "03", title: "Data Migration", desc: "Existing data from legacy systems and spreadsheets is cleaned, validated and migrated into the new platform." },
-  { step: "04", title: "User Training", desc: "Role-based training sessions are conducted for all user groups — from data entry staff to senior management." },
-  { step: "05", title: "Go-Live & Support", desc: "Supervised go-live with dedicated support team on standby. Post-deployment monitoring and issue resolution." },
-  { step: "06", title: "Ongoing Maintenance", desc: "Regular system updates, performance optimisation and long-term technical support partnership." },
+const steps = [
+  { title: "Requirements", text: "Workshops with your team to map current workflows, data and the reports you need." },
+  { title: "Configuration", text: "We set the modules up around your structure, chart of accounts and processes." },
+  { title: "Data migration", text: "Data from old systems and spreadsheets is cleaned, checked and moved across." },
+  { title: "Training", text: "Role-based sessions for every group of users, from data entry staff to senior management." },
+  { title: "Go-live", text: "A supervised launch with our support team on standby, then close monitoring." },
+  { title: "Support", text: "Updates, performance tuning and long-term technical support." },
+];
+
+const reasons = [
+  { title: "Independently tested", text: "Verified by the Institute of Information Technology, University of Dhaka." },
+  { title: "Configured, not off-the-shelf", text: "Set up around your real workflows, roles and reports, so it is used from day one." },
+  { title: "Any size", text: "Run one module or the full suite, for small firms and large enterprises alike." },
+  { title: "Support after go-live", text: "Our team in Dhaka stays on for technical support and maintenance." },
 ];
 
 export default function CompleteERPPage() {
   return (
-    <main id="main-content" role="main">
+    <main id="main-content">
       <ServiceJsonLd href="/products-services/complete-erp-software" />
-      <section
-        className="relative overflow-hidden pt-32 pb-20"
-        style={{ background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)" }}
-        aria-label="Complete ERP Software hero"
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: "linear-gradient(rgba(0,86,179,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,86,179,0.06) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5" style={{ fontFamily: "var(--font-heading)" }}>
-                Complete ERP <span style={{ color: "#FFC400" }}>Software</span>
-              </h1>
-              <p className="text-base leading-relaxed mb-8" style={{ color: "rgba(234,244,255,0.78)", fontFamily: "var(--font-body)", maxWidth: "480px" }}>
-                A fully integrated enterprise resource planning platform that unifies your HRM, finance, inventory, production and sales operations into one secure, scalable system — tested and deployed across Bangladesh and international markets.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "#FFC400", color: "#071B2F", fontFamily: "var(--font-heading)", boxShadow: "0 4px 14px rgba(255,196,0,0.3)" }}>
-                  Request a Demo
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-all duration-200 hover:bg-white/10" style={{ color: "#ffffff", border: "2px solid rgba(255,255,255,0.3)", fontFamily: "var(--font-heading)" }}>
-                  Get a Quote
-                </Link>
-              </div>
-            </div>
 
-            <ServiceImage
-              alt="ERP dashboard showing HRM, finance, inventory and production modules"
-              height="h-72"
-              priority
+      <PageHero
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Products & services", href: "/#services" },
+          { label: "Complete ERP Software" },
+        ]}
+        eyebrow="Our main product"
+        title="One ERP for the whole office."
+        lead="Payroll, accounts, purchasing, stock, production and sales in one system, so a figure entered once shows up everywhere it is needed."
+        actions={
+          <>
+            <Link href="/contact" className="btn btn-yellow">
+              Request a demo <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href="/contact" className="btn btn-ghost">
+              Get a quote
+            </Link>
+          </>
+        }
+        note="Tested and verified by the Institute of Information Technology, University of Dhaka."
+        image="/photos/front-desk.jpg"
+        imageAlt="A front-desk officer working at a computer while a visitor waits"
+      />
+
+      {/* Overview */}
+      <section aria-labelledby="overview-title" className="py-16 sm:py-20">
+        <div className="wrap grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
+          <SectionHead id="overview-title" eyebrow="Overview" title="One platform, every department." />
+          <div className="reveal space-y-5 text-lg leading-relaxed text-ink-2 lg:pt-12">
+            <p>
+              Our ERP is built for production and service organisations that need one reliable system for their
+              people, money, materials and operations. It runs in apparel, healthcare, education and enterprise
+              clients, and was tested by the Institute of Information Technology at the University of Dhaka.
+            </p>
+            <p>
+              Unlike off-the-shelf ERP products, we configure it around your actual workflows, user roles and
+              reports, so staff use it in practice and the improvement is measurable from day one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section aria-labelledby="modules-title" className="bg-paper py-16 sm:py-20">
+        <div className="wrap">
+          <SectionHead
+            id="modules-title"
+            eyebrow="Modules"
+            title="Seven modules, one system."
+            lead="Each module works on its own or as part of the full integrated suite, so you can start where it matters most."
+          />
+          <ol className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-line bg-line lg:grid-cols-4">
+            {modules.map((m, i) => (
+              <li key={m.title} className="reveal bg-white p-4 transition-colors hover:bg-paper sm:p-6">
+                <span className="font-[family-name:var(--font-heading)] text-sm font-medium text-blue">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg sm:text-xl">{m.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{m.text}</p>
+              </li>
+            ))}
+            <li className="reveal flex flex-col justify-between bg-blue p-4 text-white sm:p-6">
+              <span className="font-[family-name:var(--font-heading)] text-xl font-semibold leading-snug">
+                All in one system
+              </span>
+              <span className="mt-6 text-[15px] leading-relaxed text-white/85">
+                One secure, scalable system for your people, money, materials and operations.
+              </span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* Problems it solves */}
+      <section aria-labelledby="problems-title" className="py-16 sm:py-20">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="zoom reveal relative aspect-[4/3] overflow-hidden rounded-[10px]">
+            <Image
+              src="/photos/developer-desk.jpg"
+              alt="A man working at a laptop with his phone on a stand beside it"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
             />
           </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white" aria-label="ERP overview">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold text-[#071B2F] mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              One Platform. Every Department.
-            </h2>
-            <div className="h-[3px] rounded-full mb-5" style={{ background: "linear-gradient(90deg, #0056B3, #FFC400)", maxWidth: "160px" }} aria-hidden="true" />
-            <p className="text-base text-gray-600 leading-relaxed mb-4" style={{ fontFamily: "var(--font-body)" }}>
-              Logical Triangle Ltd&apos;s Complete ERP Software is designed for production-oriented and service-sector organisations that need a reliable, integrated system to manage their people, finances, materials and operations. The platform has been tested by the Institute of Information Technology (IIT) at the University of Dhaka and is deployed across apparel, healthcare, education and enterprise clients.
-            </p>
-            <p className="text-base text-gray-600 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
-              Unlike generic off-the-shelf ERP products, Logical Triangle Ltd&apos;s system is configured around your actual workflows, user roles and reporting requirements — ensuring practical adoption and measurable operational improvement from day one.
-            </p>
+          <div>
+            <SectionHead id="problems-title" eyebrow="Sound familiar?" title="What an ERP fixes." />
+            <ul className="reveal mt-8 space-y-4">
+              {problems.map((p) => (
+                <li key={p} className="flex gap-4 border-b border-line pb-4 last:border-b-0 last:pb-0">
+                  <span className="diamond mt-2" aria-hidden />
+                  <span className="text-lg leading-snug">{p}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="py-16" style={{ backgroundColor: "#F4F8FF" }} aria-label="Business challenges">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <h2 className="text-3xl font-bold text-[#071B2F] mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                Challenges Organisations Face Without ERP
-              </h2>
-              <div className="h-[3px] rounded-full mb-5" style={{ background: "linear-gradient(90deg, #0056B3, #FFC400)", maxWidth: "160px" }} aria-hidden="true" />
-              <p className="text-base text-gray-600 leading-relaxed mb-6" style={{ fontFamily: "var(--font-body)" }}>
-                Growing organisations often struggle with fragmented systems, manual processes and data inconsistencies that slow down decision-making and increase operational risk.
-              </p>
-              <ul className="space-y-3">
-                {challenges.map((c) => (
-                  <li key={c} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <div className="w-2 h-2 rounded-full bg-red-500" />
-                    </div>
-                    <span className="text-sm text-gray-700" style={{ fontFamily: "var(--font-body)" }}>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* How we roll it out */}
+      <section aria-labelledby="steps-title" className="border-t border-line bg-paper py-16 sm:py-20">
+        <div className="wrap">
+          <SectionHead
+            id="steps-title"
+            eyebrow="How we roll it out"
+            title="From first workshop to long-term support."
+          />
+          <ol className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6 lg:gap-6">
+            {steps.map((s, i) => (
+              <li key={s.title} className="reveal relative">
+                {/* the line that joins the steps on wide screens */}
+                {i < steps.length - 1 && (
+                  <span aria-hidden className="absolute left-12 right-[-24px] top-6 hidden h-px bg-line lg:block" />
+                )}
+                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-blue font-[family-name:var(--font-heading)] text-lg font-semibold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 text-lg">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-            <ServiceImage
-              alt="Fragmented business operations without integrated ERP system"
-              height="h-80"
+      {/* Industries and reasons */}
+      <section aria-labelledby="fit-title" className="py-16 sm:py-20">
+        <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHead
+              id="fit-title"
+              eyebrow="Who it is for"
+              title="Configured for your sector."
+              lead="The same core, set up for the workflows and rules of each industry."
             />
+            <ul className="reveal mt-8 flex flex-wrap gap-2">
+              {industries.map((ind) => (
+                <li key={ind} className="rounded-md border border-line bg-paper px-4 py-2 text-[15px]">
+                  {ind}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white" aria-label="ERP modules">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold text-[#071B2F] mb-3" style={{ fontFamily: "var(--font-heading)" }}>
-              Integrated ERP Modules
-            </h2>
-            <div className="h-[3px] rounded-full mb-4" style={{ background: "linear-gradient(90deg, #0056B3, #FFC400)", maxWidth: "160px" }} aria-hidden="true" />
-            <p className="text-gray-600" style={{ fontFamily: "var(--font-body)", maxWidth: "40rem" }}>
-              Each module is designed to work independently or as part of the full integrated suite, giving your organisation flexibility in deployment.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {modules.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-white border border-[#D8E8FF] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                <div className="w-11 h-11 rounded-lg bg-[#EAF4FF] flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-[#0056B3]" aria-hidden="true" />
-                </div>
-                <h3 className="text-base font-bold text-[#071B2F] mb-2" style={{ fontFamily: "var(--font-heading)" }}>{title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{desc}</p>
+          <div className="reveal grid grid-cols-2 content-start gap-px overflow-hidden rounded-[10px] border border-line bg-line">
+            {reasons.map((r) => (
+              <div key={r.title} className="bg-white p-4 sm:p-6">
+                <span className="diamond" aria-hidden />
+                <h3 className="mt-4 text-base sm:text-lg">{r.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-[15px]">{r.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16" style={{ backgroundColor: "#F4F8FF" }} aria-label="Industries served">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-[#071B2F] mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                Industries We Serve
-              </h2>
-              <div className="h-[3px] rounded-full mb-5" style={{ background: "linear-gradient(90deg, #0056B3, #FFC400)", maxWidth: "160px" }} aria-hidden="true" />
-              <p className="text-base text-gray-600 leading-relaxed mb-6" style={{ fontFamily: "var(--font-body)" }}>
-                Our ERP platform is deployed across diverse sectors, each configured to match industry-specific workflows and compliance requirements.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {industries.map((ind) => (
-                  <div key={ind} className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#0056B3] flex-shrink-0" aria-hidden="true" />
-                    <span className="text-sm text-gray-700" style={{ fontFamily: "var(--font-body)" }}>{ind}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <ServiceImage
-              alt="ERP deployment across apparel, healthcare and education sectors"
-              height="h-72"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white" aria-label="Implementation approach">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold text-[#071B2F] mb-3" style={{ fontFamily: "var(--font-heading)" }}>
-              Structured Deployment Process
-            </h2>
-            <div className="h-[3px] rounded-full" style={{ background: "linear-gradient(90deg, #0056B3, #FFC400)", maxWidth: "160px" }} aria-hidden="true" />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {implementation.map(({ step, title, desc }) => (
-              <div key={step} className="relative p-6 rounded-xl border border-[#D8E8FF] bg-white">
-                <div className="text-4xl font-extrabold mb-3" style={{ color: "rgba(0,86,179,0.12)", fontFamily: "var(--font-heading)" }}>
-                  {step}
-                </div>
-                <h3 className="text-base font-bold text-[#071B2F] mb-2" style={{ fontFamily: "var(--font-heading)" }}>{title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16" style={{ background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)" }} aria-label="Why choose Logical Triangle Ltd">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-white mb-6" style={{ fontFamily: "var(--font-heading)" }}>
-                Why Choose Logical Triangle Ltd
-              </h2>
-              <div className="space-y-4">
-                {[
-                  { title: "Tested & Verified", desc: "Our ERP system has been independently tested by the Institute of Information Technology (IIT), University of Dhaka." },
-                  { title: "Bangladesh & UK Presence", desc: "With offices in Dhaka and London, we provide local implementation support with international service standards." },
-                  { title: "Affordable & Scalable", desc: "Designed for organisations of all sizes — from SMEs to large enterprises — with pricing that fits your budget." },
-                  { title: "Long-Term Support", desc: "We don't disappear after go-live. Our team provides continuous technical support and system maintenance." },
-                ].map(({ title, desc }) => (
-                  <div key={title} className="flex gap-3">
-                    <CheckCircle2 size={18} className="text-[#FFC400] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-bold text-white mb-0.5" style={{ fontFamily: "var(--font-heading)" }}>{title}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: "rgba(234,244,255,0.72)", fontFamily: "var(--font-body)" }}>{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <ServiceImage
-              alt="Logical Triangle Ltd ERP support team and client partnership"
-              height="h-72"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16" style={{ background: "linear-gradient(135deg, #0056B3 0%, #004494 100%)" }} aria-label="Get a quote">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-extrabold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-            Ready to Implement ERP in Your Organisation?
-          </h2>
-          <p className="text-base mb-8" style={{ color: "rgba(234,244,255,0.82)", fontFamily: "var(--font-body)" }}>
-            Contact Logical Triangle Ltd for a free consultation and system demonstration tailored to your industry and operational requirements.
-          </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "#FFC400", color: "#071B2F", fontFamily: "var(--font-heading)", boxShadow: "0 4px 18px rgba(255,196,0,0.35)" }}>
-            Get a Quote
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <Cta
+        title="Want to see it running?"
+        text="Book a free consultation and a demonstration set up for your industry and the way your office works."
+        button="Request a demo"
+      />
     </main>
   );
 }

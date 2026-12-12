@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ArrowRight,
-  Globe,
-  Shield,
-  Users,
-  Award,
-  HeadphonesIcon,
-  MapPin,
-} from "lucide-react";
-import StatsCounter from "@/components/sections/StatsCounter";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+import PageHero from "@/components/page/PageHero";
+import SectionHead from "@/components/page/SectionHead";
+import Offices from "@/components/home/Offices";
+import Cta from "@/components/home/Cta";
+import { getActiveClients, getActiveServices } from "@/lib/site-data";
+import { brand, offices } from "@/lib/site-data/brand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about-us" },
@@ -20,607 +17,207 @@ export const metadata: Metadata = {
     "Logical Triangle Ltd builds ERP, training and mobile software in Dhaka, with a London office for UK clients. A BASIS member, working since 2013.",
 };
 
-
-function ServiceImage({
-  alt,
-  height = "h-64 sm:h-80 lg:h-[420px]",
-  priority = false,
-  src = "/assets/hero/hero-bg-v2.jpeg",
-  imageClassName = "object-cover object-center",
-}: {
-  alt: string;
-  height?: string;
-  priority?: boolean;
-  src?: string;
-  imageClassName?: string;
-}) {
-  return (
-    <div
-      className={`relative w-full ${height} overflow-hidden rounded-2xl bg-[#071B2F]/5 shadow-xl transition-all duration-300`}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        className={`${imageClassName} rounded-2xl`}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
-      />
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-black/10 pointer-events-none" />
-    </div>
-  );
-}
-
-const values = [
+const principles = [
   {
-    icon: Shield,
-    title: "Quality & Security",
-    desc: "Every system we build is designed with security, reliability and quality assurance as core requirements — not afterthoughts.",
+    title: "Built around your workflow",
+    text: "We build systems around how your office already works, so they are practical, affordable and easy for your staff to use.",
   },
   {
-    icon: Users,
-    title: "Client Partnership",
-    desc: "We work as long-term technology partners, not one-off vendors. Our success is measured by the success of our clients.",
+    title: "Security from the start",
+    text: "Security, reliability and quality checks are part of the first design, not a patch added before launch.",
   },
   {
-    icon: Award,
-    title: "Proven Excellence",
-    desc: "Our ERP platform has been independently tested by the Institute of Information Technology (IIT), University of Dhaka.",
+    title: "Tested by someone else",
+    text: "Our ERP was independently tested and verified by the Institute of Information Technology at the University of Dhaka.",
   },
   {
-    icon: Globe,
-    title: "Global Standards",
-    desc: "With offices in both Bangladesh and the UK, we apply international service standards to every project we deliver.",
+    title: "Partners, not vendors",
+    text: "We work as a long-term technology partner, not a one-off vendor, and measure our success by our clients' success.",
   },
   {
-    icon: HeadphonesIcon,
-    title: "Continuous Support",
-    desc: "We provide post-deployment technical support, system maintenance and ongoing client communication as standard.",
+    title: "Support after launch",
+    text: "Technical support, maintenance and regular contact after deployment come as standard, not as an upsell.",
   },
   {
-    icon: CheckCircle2,
-    title: "Practical Solutions",
-    desc: "We focus on systems that actually work in the real world — user-friendly, affordable and built around your workflows.",
+    title: "Dhaka and London, one standard",
+    text: "Our team in Dhaka builds and supports the software; our London office works with clients and partners in the UK.",
   },
 ];
 
-const services = [
-  "Complete ERP Software",
-  "Training Management Software",
-  "Mobile Application Development",
-  "Mobile Game Development",
-  "Search Engine Optimization",
-  "IT Based Training",
-  "Custom Software Development",
-  "Healthcare IT & Telemedicine",
-  "Web Application Development",
-  "Digital Content Creation",
+const quality = [
+  "BASIS member organisation",
+  "ERP tested by IIT, University of Dhaka",
+  "Structured testing and user acceptance on every project",
+  "Post-deployment support as standard",
+  "Long-term client relationships",
 ];
 
 export default function AboutUsPage() {
+  const clients = getActiveClients();
+  const services = getActiveServices();
+  const facts = [
+    { value: String(brand.foundedYear), label: "Founded in Dhaka" },
+    { value: String(offices.length), label: "Offices: Dhaka and London" },
+    { value: String(services.length), label: "Products and services" },
+    { value: String(clients.length), label: "Clients named on this site" },
+  ];
+
   return (
-    <main id="main-content" role="main">
-      <section
-        className="relative overflow-hidden pt-32 pb-20"
-        style={{
-          background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)",
-        }}
-        aria-label="About Logical Triangle Ltd"
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(0,86,179,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,86,179,0.06) 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        />
+    <main id="main-content">
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "About us" }]}
+        eyebrow="About us"
+        title={`A software company from Dhaka, since ${brand.foundedYear}.`}
+        lead="Logical Triangle builds ERP, training-management and mobile software for government offices, NGOs and companies in Bangladesh and the UK."
+        actions={
+          <>
+            <Link href="/contact" className="btn btn-yellow">
+              Get in touch <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href="/portfolio-clients" className="btn btn-ghost">
+              See our clients
+            </Link>
+          </>
+        }
+        image="/photos/dhaka-skyline.jpg"
+        imageAlt="The Dhaka skyline, with the metro rail line running between the buildings"
+        caption="Dhaka"
+      />
 
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1
-                className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                About Logical Triangle{" "}
-                <span style={{ color: "#FFC400" }}>Ltd</span>
-              </h1>
-
-              <p
-                className="text-base leading-relaxed mb-8"
-                style={{
-                  color: "rgba(234,244,255,0.78)",
-                  fontFamily: "var(--font-body)",
-                  maxWidth: "480px",
-                }}
-              >
-                A UK–Bangladesh based IT company delivering custom software, ERP
-                systems, mobile applications, healthcare IT, training platforms
-                and digital solutions to organisations across Bangladesh, the UK
-                and internationally.
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-all duration-200 hover:-translate-y-0.5"
-                  style={{ backgroundColor: "#FFC400", color: "#071B2F" }}
-                >
-                  Get in Touch <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-
-                <Link
-                  href="/products-services/complete-erp-software"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-all duration-200 hover:bg-white/10"
-                  style={{
-                    color: "white",
-                    border: "1px solid rgba(234,244,255,0.3)",
-                  }}
-                >
-                  Our Products
-                </Link>
-              </div>
-            </div>
-
-            <ServiceImage
-              alt="Logical Triangle Ltd team and office — UK and Bangladesh presence"
-              priority
-              src="/assets/hero/hero-bg-v2.jpeg"
-              imageClassName="object-cover object-center"
-            />
-          </div>
-        </div>
-      </section>
-
-      <StatsCounter animate={true} />
-
-      <section className="py-16 bg-white" aria-label="Company introduction">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2
-                className="text-3xl font-bold text-[#071B2F] mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                A Trusted Technology Partner for Over a Decade
-              </h2>
-
-              <div
-                className="h-[3px] rounded-full mb-5"
-                style={{
-                  background: "linear-gradient(90deg, #0056B3, #FFC400)",
-                  maxWidth: "160px",
-                }}
-                aria-hidden="true"
-              />
-
-              <p
-                className="text-base text-gray-600 leading-relaxed mb-4"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                Logical Triangle Ltd is an IT company with offices in Dhaka,
-                Bangladesh and London, United Kingdom. We have been delivering
-                technology solutions to government institutions, corporate
-                clients and international organisations since 2013.
-              </p>
-
-              <p
-                className="text-base text-gray-600 leading-relaxed mb-4"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                Our team combines technical expertise with deep domain
-                knowledge across multiple sectors —
-                enabling us to build systems that are not just technically
-                sound, but deeply aligned with real-world business needs.
-              </p>
-
-              <p
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                We are a BASIS member organisation and our ERP platform has been
-                independently tested and verified by the Institute of
-                Information Technology (IIT) at the University of Dhaka —
-                ensuring quality and reliability to international standards.
-              </p>
-            </div>
-
-            <ServiceImage
-              alt="Logical Triangle Ltd corporate office in Dhaka, Bangladesh"
-              src="/assets/hero/room.jpeg"
-              imageClassName="object-cover object-center"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="py-16"
-        style={{ backgroundColor: "#F4F8FF" }}
-        aria-label="Vision and mission"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl p-8 border border-[#D8E8FF] shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF4FF] flex items-center justify-center mb-5">
-                <Globe
-                  size={22}
-                  className="text-[#0056B3]"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <h2
-                className="text-2xl font-bold text-[#071B2F] mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Our Vision
-              </h2>
-
-              <p
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                To be the most trusted technology partner for organisations in
-                Bangladesh and the UK — delivering innovative, practical and
-                affordable digital solutions that drive real operational impact.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 border border-[#D8E8FF] shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF4FF] flex items-center justify-center mb-5">
-                <Award
-                  size={22}
-                  className="text-[#0056B3]"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <h2
-                className="text-2xl font-bold text-[#071B2F] mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Our Mission
-              </h2>
-
-              <p
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                To design and deliver user-friendly, secure and scalable
-                technology solutions that help organisations improve
-                productivity, streamline operations and achieve their strategic
-                objectives.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-white" aria-label="What we do">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <ServiceImage
-              alt="Logical Triangle Ltd product and service portfolio overview"
-              src="/assets/hero/room2.jpeg"
-              imageClassName="object-cover object-[52%_center]"
-            />
-
-            <div>
-              <h2
-                className="text-3xl sm:text-4xl font-extrabold text-[#071B2F] leading-tight tracking-[-0.03em] mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                End-to-End Technology Solutions
-              </h2>
-
-              <div
-                className="h-[3px] rounded-full mb-6"
-                style={{
-                  background: "linear-gradient(90deg, #0056B3, #FFC400)",
-                  maxWidth: "180px",
-                }}
-                aria-hidden="true"
-              />
-
-              <p
-                className="text-base sm:text-[17px] leading-[1.85] text-[#475569] mb-8"
-                style={{ fontFamily: "var(--font-body)" }}
-              >
-                Logical Triangle Ltd provides a comprehensive range of IT
-                products and services — from enterprise software and mobile
-                applications to training systems, digital marketing and IT
-                education.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4">
-                {services.map((s) => (
-                  <div key={s} className="flex items-start gap-3">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-[3px] text-[#0056B3] flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="text-[15px] leading-relaxed text-[#1E293B]"
-                      style={{ fontFamily: "var(--font-body)" }}
-                    >
-                      {s}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="py-16"
-        style={{ backgroundColor: "#F4F8FF" }}
-        aria-label="Our values"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2
-              className="text-3xl font-bold text-[#071B2F] mb-3"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              What Drives Us
-            </h2>
-
+      {/* Facts: only numbers that can be checked */}
+      <section aria-label="Logical Triangle in numbers" className="border-b border-line">
+        <dl className="wrap grid grid-cols-2 lg:grid-cols-4">
+          {facts.map((f, i) => (
             <div
-              className="h-[3px] rounded-full"
-              style={{
-                background: "linear-gradient(90deg, #0056B3, #FFC400)",
-                maxWidth: "120px",
-              }}
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {values.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="bg-white border border-[#D8E8FF] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <div className="w-11 h-11 rounded-lg bg-[#EAF4FF] flex items-center justify-center mb-4">
-                  <Icon
-                    size={20}
-                    className="text-[#0056B3]"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h3
-                  className="text-base font-bold text-[#071B2F] mb-2"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
-                  {title}
-                </h3>
-
-                <p
-                  className="text-sm text-gray-600 leading-relaxed"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  {desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white" aria-label="Our offices">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2
-              className="text-3xl font-bold text-[#071B2F] mb-3"
-              style={{ fontFamily: "var(--font-heading)" }}
+              key={f.label}
+              className={`reveal py-8 sm:py-10 ${i % 2 ? "pl-6 sm:pl-8" : "pr-6"} ${i > 1 ? "border-t border-line lg:border-t-0" : ""} lg:px-8 lg:first:pl-0 ${i ? "lg:border-l lg:border-line" : ""}`}
             >
-              Bangladesh &amp; UK Offices
-            </h2>
-
-            <div
-              className="h-[3px] rounded-full mb-4"
-              style={{
-                background: "linear-gradient(90deg, #0056B3, #FFC400)",
-                maxWidth: "120px",
-              }}
-              aria-hidden="true"
-            />
-
-            <p
-              className="text-gray-600"
-              style={{
-                fontFamily: "var(--font-body)",
-                maxWidth: "40rem",
-              }}
-            >
-              With offices in Dhaka and London, we provide local implementation
-              support while maintaining international service standards.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {
-                flag: "🇧🇩",
-                label: "Dhaka Office",
-                city: "Dhaka, Bangladesh",
-                address:
-                  "1286/3 Begum Rokeya Sarani, Kazipara, Dhaka, Bangladesh",
-              },
-              {
-                flag: "🇬🇧",
-                label: "UK Office",
-                city: "London, United Kingdom",
-                address: "124 Whitechapel Road, London E1 1JE, United Kingdom",
-              },
-            ].map(({ flag, label, city, address }) => (
-              <div
-                key={label}
-                className="bg-white border border-[#D8E8FF] rounded-xl p-6 shadow-sm"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-2xl" aria-hidden="true">
-                    {flag}
-                  </span>
-
-                  <div>
-                    <p
-                      className="text-xs font-bold uppercase tracking-widest text-[#0056B3]"
-                      style={{ fontFamily: "var(--font-body)" }}
-                    >
-                      {label}
-                    </p>
-
-                    <p
-                      className="text-sm font-semibold text-[#071B2F]"
-                      style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                      {city}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-2">
-                  <MapPin
-                    size={14}
-                    className="text-[#0056B3] flex-shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-
-                  <p
-                    className="text-sm text-gray-600 leading-relaxed"
-                    style={{ fontFamily: "var(--font-body)" }}
-                  >
-                    {address}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="py-16"
-        style={{
-          background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)",
-        }}
-        aria-label="Quality and support philosophy"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2
-                className="text-3xl font-bold text-white mb-4"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Our Commitment to Quality and Customer Support
-              </h2>
-
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{
-                  color: "rgba(234,244,255,0.78)",
-                  fontFamily: "var(--font-body)",
-                }}
-              >
-                At Logical Triangle Ltd, quality is not a department — it is a
-                culture. Every system we build goes through structured testing,
-                user acceptance review and quality assurance before deployment.
-              </p>
-
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{
-                  color: "rgba(234,244,255,0.78)",
-                  fontFamily: "var(--font-body)",
-                }}
-              >
-                Our customer support philosophy is built on responsiveness,
-                transparency and long-term commitment. We maintain active
-                communication with clients after deployment, provide timely
-                technical support and continuously monitor system performance.
-              </p>
-
-              <div className="space-y-3">
-                {[
-                  "BASIS member organisation",
-                  "ERP tested by IIT, University of Dhaka",
-                  "Structured QA process on all projects",
-                  "Post-deployment support as standard",
-                  "Long-term client relationship focus",
-                ].map((point) => (
-                  <div key={point} className="flex items-center gap-3">
-                    <CheckCircle2
-                      size={16}
-                      className="text-[#FFC400] flex-shrink-0"
-                      aria-hidden="true"
-                    />
-
-                    <span
-                      className="text-sm"
-                      style={{
-                        color: "rgba(234,244,255,0.85)",
-                        fontFamily: "var(--font-body)",
-                      }}
-                    >
-                      {point}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <dt className="text-sm text-ink-2">{f.label}</dt>
+              <dd className="order-first font-[family-name:var(--font-heading)] text-[clamp(36px,4.4vw,56px)] font-semibold leading-none tracking-tight text-blue">
+                {f.value}
+              </dd>
             </div>
+          ))}
+        </dl>
+      </section>
 
-            <ServiceImage
-              alt="Logical Triangle Ltd quality assurance and customer support team"
-              src="/assets/hero/hero-bg-v2.jpeg"
-              imageClassName="object-cover object-center"
+      {/* Story */}
+      <section aria-labelledby="story-title" className="py-16 sm:py-20">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-20">
+          <div>
+            <SectionHead id="story-title" eyebrow="Who we are" title="Software that offices use every day, for years." />
+            <div className="reveal mt-6 space-y-5 text-lg leading-relaxed text-ink-2">
+              <p>
+                Logical Triangle is an IT company with offices in Dhaka and London. Since {brand.foundedYear} we have
+                built and supported software for government institutions, corporate clients and international
+                organisations.
+              </p>
+              <p>
+                Our team pairs technical skill with knowledge of the sectors we work in, so the systems we build fit
+                how an office really runs, not only how it looks on paper.
+              </p>
+              <p>
+                We are a member of BASIS, the Bangladesh Association of Software and Information Services, and our ERP
+                has been independently tested and verified by the Institute of Information Technology at the
+                University of Dhaka.
+              </p>
+            </div>
+            <ul className="reveal mt-8 grid gap-x-8 border-t border-line pt-6 sm:grid-cols-2">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link href={s.href} className="group flex items-center justify-between gap-3 py-2 font-medium">
+                    <span className="link">{s.title}</span>
+                    <ArrowUpRight className="h-4 w-4 flex-none text-ink-2 transition group-hover:text-blue" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="zoom reveal relative aspect-[4/5] overflow-hidden rounded-[10px] lg:aspect-[4/5]">
+            <Image
+              src="/photos/developer-portrait.jpg"
+              alt="A developer at his laptop in a bright office with yellow walls"
+              fill
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>
       </section>
 
-      <section
-        className="py-16"
-        style={{
-          background: "linear-gradient(135deg, #0056B3 0%, #004494 100%)",
-        }}
-        aria-label="Contact us"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2
-            className="text-3xl font-extrabold text-white mb-4"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            Ready to Work With Logical Triangle Ltd?
-          </h2>
-
-          <p
-            className="text-base mb-8"
-            style={{
-              color: "rgba(234,244,255,0.82)",
-              fontFamily: "var(--font-body)",
-            }}
-          >
-            Contact our team to discuss your technology requirements and find
-            out how Logical Triangle Ltd can help your organisation.
-          </p>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm transition-all duration-200 hover:-translate-y-0.5"
-            style={{ backgroundColor: "#FFC400", color: "#071B2F" }}
-          >
-            Get a Quote <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+      {/* Vision and mission */}
+      <section aria-label="Vision and mission" className="bg-paper py-16 sm:py-20">
+        <div className="wrap grid gap-12 md:grid-cols-2 md:gap-16">
+          {[
+            {
+              label: "Our vision",
+              text: "To be the technology partner organisations in Bangladesh and the UK trust most, with practical, affordable software that makes a real difference to how they work.",
+            },
+            {
+              label: "Our mission",
+              text: "To design and deliver secure, easy-to-use software that helps organisations work faster, cut paperwork and reach their goals.",
+            },
+          ].map((v) => (
+            <figure key={v.label} className="reveal border-l-2 border-yellow pl-6 sm:pl-8">
+              <figcaption className="eyebrow text-blue">{v.label}</figcaption>
+              <blockquote className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(22px,2.4vw,30px)] font-medium leading-snug tracking-tight">
+                {v.text}
+              </blockquote>
+            </figure>
+          ))}
         </div>
       </section>
+
+      {/* Principles */}
+      <section aria-labelledby="principles-title" className="py-16 sm:py-20">
+        <div className="wrap">
+          <SectionHead id="principles-title" eyebrow="How we work" title="Six things we hold ourselves to." />
+          <ol className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-line bg-line lg:grid-cols-3">
+            {principles.map((p, i) => (
+              <li key={p.title} className="reveal bg-white p-4 transition-colors hover:bg-paper sm:p-8">
+                <span className="font-[family-name:var(--font-heading)] text-sm font-medium text-blue">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg sm:text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-2 sm:text-base">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Quality and support */}
+      <section aria-labelledby="quality-title" className="border-t border-line bg-paper py-16 sm:py-20">
+        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHead id="quality-title" eyebrow="Quality and support" title="Tested before launch. Supported after it." />
+            <div className="reveal mt-6 space-y-5 text-lg leading-relaxed text-ink-2">
+              <p>
+                Every system we build goes through structured testing and a user acceptance review before it goes live.
+              </p>
+              <p>
+                After launch we stay in touch: we answer support requests, maintain the system and keep an eye on how
+                it performs.
+              </p>
+            </div>
+          </div>
+          <ul className="reveal self-center rounded-[10px] border border-line bg-white">
+            {quality.map((q) => (
+              <li key={q} className="flex items-center gap-4 border-b border-line px-6 py-5 last:border-b-0 sm:px-8">
+                <span className="diamond" aria-hidden />
+                <span className="font-medium">{q}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Offices />
+
+      <Cta
+        title="Want to work with us?"
+        text="Tell us about your organisation and the problem you want solved. Our team in Dhaka will get back to you."
+      />
     </main>
   );
 }
