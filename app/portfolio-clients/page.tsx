@@ -23,12 +23,12 @@ import {
 import { getActiveClients } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Clients — Logical Triangle Ltd",
+  alternates: { canonical: "/portfolio-clients" },
+  title: "Portfolio & Clients",
   description:
-    "Logical Triangle Ltd has delivered enterprise technology solutions across government, healthcare, education, apparel, NGO and corporate sectors.",
+    "Clients of Logical Triangle Ltd include ICT Division, LGED, DGHS, Save the Children, USAID, IFAD, Monash University and MetLife.",
 };
 
-export const revalidate = 3600;
 
 /* ============================================================
    CLIENT LOGOS

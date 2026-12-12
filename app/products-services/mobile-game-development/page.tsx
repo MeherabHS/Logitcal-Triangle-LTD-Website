@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Gamepad2, Palette, Zap, Users, BarChart3, Shield } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "Mobile Game Development — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/mobile-game-development" },
+  title: "Mobile Game Development",
   description:
-    "Logical Triangle Ltd develops engaging mobile games for Android and iOS — from educational and awareness games to corporate gamification and interactive digital experiences.",
+    "Educational and awareness games for Android and iOS, plus gamified learning, designed and built by Logical Triangle in Dhaka.",
 };
 
-// ISR: Revalidate every hour
-export const revalidate = 3600;
 
 function ServiceImage({
   alt,
@@ -67,6 +67,7 @@ const process = [
 export default function MobileGameDevelopmentPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/mobile-game-development" />
 
       {/* ── HERO ── */}
       <section

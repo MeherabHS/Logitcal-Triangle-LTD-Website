@@ -1,0 +1,3 @@
+# Server files must keep Unix line endings, or bash and nginx choke on the carriage returns
+*.sh text eol=lf
+deploy/** text eol=lf

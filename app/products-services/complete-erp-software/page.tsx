@@ -11,14 +11,15 @@ import {
   Factory,
   DollarSign,
 } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "Complete ERP Software — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/complete-erp-software" },
+  title: "Complete ERP Software",
   description:
-    "Logical Triangle Ltd's Complete ERP Software integrates HRM, payroll, finance, inventory, production and sales management into one unified enterprise platform for Bangladesh and UK organisations.",
+    "One ERP for HR and payroll, accounts, purchase, inventory, production and sales. Built in Dhaka and tested by IIT, University of Dhaka.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({
   src = "/assets/services/erp.jpg",
@@ -86,6 +87,7 @@ const implementation = [
 export default function CompleteERPPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/complete-erp-software" />
       <section
         className="relative overflow-hidden pt-32 pb-20"
         style={{ background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)" }}

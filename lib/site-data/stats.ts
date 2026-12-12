@@ -8,7 +8,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
-import { Layers, Clock, Globe, Building2, Users } from "lucide-react";
+import { Layers, Clock, Globe, Building2 } from "lucide-react";
 
 /* ============================================================
    STAT INTERFACE
@@ -89,17 +89,6 @@ export const stats: Stat[] = [
     description: "Government, Healthcare, Education, Apparel, NGO, Finance, Corporate",
     icon: Building2,
     order: 4,
-    showOnHomepage: true,
-    showOnPortfolio: true,
-  },
-  {
-    id: "clients",
-    value: "50",
-    suffix: "+",
-    label: "Clients Served",
-    description: "Government, corporate and healthcare client experience",
-    icon: Users,
-    order: 5,
     showOnHomepage: true,
     showOnPortfolio: true,
   },

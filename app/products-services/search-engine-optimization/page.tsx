@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Search, TrendingUp, Globe, BarChart3, FileText, Link2 } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "Search Engine Optimization — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/search-engine-optimization" },
+  title: "Search Engine Optimization",
   description:
-    "Logical Triangle Ltd provides professional SEO services to help businesses improve search rankings, increase organic traffic and grow their digital presence.",
+    "Technical SEO, content optimisation and search visibility work from Logical Triangle, for organisations in Bangladesh and the UK.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({ alt, height = "h-64" }: { alt: string; height?: string }) {
   return (
@@ -69,6 +70,7 @@ const process = [
 export default function SearchEngineOptimizationPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/search-engine-optimization" />
       <section
         className="relative overflow-hidden pt-32 pb-20"
         style={{ background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)" }}

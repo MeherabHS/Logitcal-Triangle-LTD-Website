@@ -1,252 +1,83 @@
-# Deployment Guide — Logical Triangle Ltd Frontend
+# Deploying logicaltriangle.co
 
-This guide covers deployment to **Digital Ocean** (App Platform or Droplet) and **aaPanel** (VPS with Nginx).
+The site is a **static export**: `npm run build` writes plain HTML, CSS, JS and images to `out/`, and nginx serves
+them from disk. There is no Node.js server, PM2 or Docker on the server. The contact form is handled by nginx
+itself through its njs module (`deploy/lt-forms.js`), which validates the message and emails it through Brevo.
 
----
-
-## Prerequisites
-
-- Node.js 18.17.0 or higher (LTS recommended: 20.x)
-- npm 9.0.0 or higher
-- Git
-
----
-
-## Build for Production
+## 1. Build (on your computer)
 
 ```bash
-# Install dependencies
 npm ci
-
-# Run production build
-npm run build
+node deploy/lt-forms.test.mjs   # checks the form handler's validation
+npm run build                   # writes out/; postbuild fixes prefetch names, adds each page's script policy, checks it
+# with the spam check on (see SECURITY.md): NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x... npm run build
 ```
 
-This creates a `.next` folder with the standalone output.
+Check that `out/index.html`, `out/404.html`, `out/50x.html`, `out/sitemap.xml` and `out/robots.txt` exist.
 
----
+## 2. Upload the site
 
-## Option 1: Digital Ocean App Platform
-
-### Step 1: Connect Repository
-1. Go to Digital Ocean → Apps → Create App
-2. Connect your GitHub/GitLab repository
-3. Select the branch to deploy
-
-### Step 2: Configure Build Settings
-- **Build Command:** `npm ci && npm run build`
-- **Run Command:** `npm run start`
-- **HTTP Port:** `3000`
-
-### Step 3: Environment Variables
-Add these in the App Platform settings:
-```
-NODE_ENV=production
-PORT=3000
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
-
-### Step 4: Deploy
-Click "Deploy" and wait for the build to complete.
-
----
-
-## Option 2: Digital Ocean Droplet / VPS with aaPanel
-
-### Step 1: Server Setup
+Copy the contents of `out/` to `/var/www/logicaltriangle/out` on the server, for example:
 
 ```bash
-# Update system
-sudo apt update && sudo apt upgrade -y
-
-# Install Node.js 20.x
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
-
-# Verify installation
-node --version  # Should be 20.x
-npm --version   # Should be 9.x or higher
-
-# Install PM2 for process management
-sudo npm install -g pm2
+tar -C out -czf site.tgz . && scp site.tgz root@SERVER:/tmp/
+ssh root@SERVER 'mkdir -p /var/www/logicaltriangle/out.new && tar -xzf /tmp/site.tgz -C /var/www/logicaltriangle/out.new \
+  && cd /var/www/logicaltriangle && rm -rf out.old && { [ -d out ] && mv out out.old || true; } && mv out.new out'
 ```
 
-### Step 2: Clone and Build
+The previous copy stays in `out.old`, so rolling back is one `mv`.
 
-```bash
-# Create app directory
-sudo mkdir -p /var/www/logicaltriangle
-sudo chown -R $USER:$USER /var/www/logicaltriangle
+## 3. nginx (first time only)
 
-# Clone repository
-cd /var/www/logicaltriangle
-git clone https://github.com/your-org/frontend.git .
+1. Make sure nginx has the njs module: `nginx -V 2>&1 | grep -o njs` or `apt install libnginx-mod-http-js`
+   (on aaPanel, use an nginx build that includes njs). The module is loaded with
+   `load_module modules/ngx_http_js_module.so;` at the top of `nginx.conf` if your build needs it.
+2. Copy the files:
 
-# Install dependencies
-npm ci
+   | From this repo | To the server |
+   | --- | --- |
+   | `deploy/nginx/logicaltriangle.conf` | `/etc/nginx/sites-available/logicaltriangle` (symlink into `sites-enabled`) |
+   | `deploy/nginx/logicaltriangle-headers.conf` | `/etc/nginx/snippets/logicaltriangle-headers.conf` |
+   | `deploy/lt-forms.js` | `/etc/nginx/njs/lt-forms.js` |
+   | `deploy/lt-form-keys.example.conf` | `/etc/nginx/lt-form-keys.conf`, then fill in the Brevo key and addresses |
+   | `deploy/fail2ban/*` | `/etc/fail2ban/` (unchanged from before) |
 
-# Create production environment file
-cp .env.example .env.production.local
-nano .env.production.local  # Edit with your values
+3. Keep the rate-limit zones from before in `/etc/nginx/conf.d/rate_limits.conf` (listed at the top of
+   `logicaltriangle.conf`).
+4. Point the certificate paths in `logicaltriangle.conf` at your certificate for `logicaltriangle.co`.
+5. `nginx -t && systemctl reload nginx`
+6. Harden the server and set up the email DNS records: see [SECURITY.md](./SECURITY.md).
 
-# Build for production
-npm run build
-```
+The old Node.js app on port 3000 (PM2) is no longer needed once the new config is live: `pm2 delete all`.
 
-### Step 3: Run with PM2
+## 4. Check
 
-```bash
-# Start the application
-pm2 start npm --name "logicaltriangle" -- start
+- `https://logicaltriangle.co/` loads, and `https://www.logicaltriangle.co/` redirects to it.
+- A made-up address such as `/nope` shows the site's 404 page.
+- Send a test message from `/contact`. If it says "The form is not set up yet", the keys file is missing or
+  still has the placeholder key.
+- Response headers include `Content-Security-Policy` and `Strict-Transport-Security`, and no nginx version:
+  `curl -sI https://logicaltriangle.co/ | grep -iE "content-security|strict-transport|server:"`
+- Pages refuse anything but GET/HEAD, and the form refuses other sites:
+  `curl -s -o /dev/null -w "%{http_code}\n" -X POST https://logicaltriangle.co/` gives 404 (a 403 shown as the 404 page);
+  `curl -s -X POST -H "Origin: https://evil.example" -H "Content-Type: application/json" -d "{}" https://logicaltriangle.co/api/contact` gives `{"error":"Not allowed."}`.
+- Hidden and server files are never served: `/.git/config`, `/.env` and `/x.php` all return 404.
 
-# Save PM2 process list
-pm2 save
+## Security notes
 
-# Setup PM2 to start on boot
-pm2 startup
-# Run the command it outputs
-```
-
-### Step 4: Configure Nginx & Edge Hardening
-
-For production deployment, copy the hardened Nginx configuration from [`deploy/nginx/logicaltriangle.conf`](file:///c:/Users/CUBE/Desktop/ltc-main/deploy/nginx/logicaltriangle.conf):
-
-1. **Add Rate Limit Zones in `/etc/nginx/conf.d/rate_limits.conf`**:
-   ```nginx
-   limit_req_zone $binary_remote_addr zone=contact_limit:10m rate=2r/m;
-   limit_req_zone $binary_remote_addr zone=general_limit:10m rate=30r/s;
-   limit_conn_zone $binary_remote_addr zone=perip:10m;
-   limit_req_status 429;
-   limit_conn_status 429;
-   ```
-
-2. **Copy Site Config to `/etc/nginx/sites-available/logicaltriangle`**:
-   ```bash
-   sudo cp deploy/nginx/logicaltriangle.conf /etc/nginx/sites-available/logicaltriangle
-   sudo ln -sf /etc/nginx/sites-available/logicaltriangle /etc/nginx/sites-enabled/
-   sudo nginx -t && sudo systemctl reload nginx
-   ```
-
-### Step 5: Configure Fail2ban (Optional / Recommended)
-
-To automatically jail abusive IPs hitting `/api/contact` rate limits or probing scanner paths:
-
-```bash
-# Install Fail2ban
-sudo apt install -y fail2ban
-
-# Copy filter and jail configs from project repo
-sudo cp deploy/fail2ban/filter.d/* /etc/fail2ban/filter.d/
-sudo cp deploy/fail2ban/jail.d/* /etc/fail2ban/jail.d/
-
-# Restart Fail2ban
-sudo systemctl restart fail2ban
-sudo fail2ban-client status
-```
-
-### Step 6: UFW Host Firewall Setup
-
-Ensure only public HTTP/HTTPS ports (80/443) and SSH (22) are exposed. Next.js port 3000 must NOT be exposed to the public internet:
-
-```bash
-# Allow SSH, HTTP, HTTPS
-sudo ufw allow 22/tcp
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw enable
-sudo ufw status
-```
-
----
-
-## Standalone Output Deployment
-
-For minimal deployment without node_modules:
-
-```bash
-# After building, copy these to your server:
-.next/standalone/          # Contains server.js and minimal dependencies
-.next/static/              # Static assets
-public/                    # Public files
-
-# On server, run:
-cd /var/www/logicaltriangle/.next/standalone
-node server.js
-```
-
----
-
-## Updating the Application
-
-```bash
-cd /var/www/logicaltriangle
-
-# Pull latest changes
-git pull origin main
-
-# Install any new dependencies
-npm ci
-
-# Rebuild
-npm run build
-
-# Restart PM2
-pm2 restart logicaltriangle
-```
-
----
-
-## Monitoring
-
-```bash
-# View logs
-pm2 logs logicaltriangle
-
-# Monitor resources
-pm2 monit
-
-# Check status
-pm2 status
-```
-
----
-
-## Troubleshooting
-
-### Build fails with memory error
-```bash
-# Increase Node.js memory limit
-NODE_OPTIONS="--max-old-space-size=4096" npm run build
-```
-
-### Port already in use
-```bash
-# Find and kill process on port 3000
-sudo lsof -i :3000
-sudo kill -9 <PID>
-```
-
-### Permission denied
-```bash
-# Fix ownership
-sudo chown -R $USER:$USER /var/www/logicaltriangle
-```
-
-### PM2 not starting on reboot
-```bash
-pm2 startup
-pm2 save
-```
-
----
-
-## Health Check
-
-The application should respond at:
-- `http://localhost:3000` (local)
-- `https://your-domain.com` (production)
-
-Check the response headers for:
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: SAMEORIGIN`
-- `Cache-Control` headers on static assets
+- Nothing on the server runs site code except `deploy/lt-forms.js`. It reads only known fields, checks type and
+  length, accepts dropdown values only from a fixed list, strips line breaks from single-line fields and
+  HTML-escapes everything in the email. `node deploy/lt-forms.test.mjs` covers these rules and fails if the form's
+  options and the handler's list drift apart.
+- Scripts: every page carries its own strict policy (a `<meta http-equiv="Content-Security-Policy">` written by
+  `scripts/csp-hashes.mjs` during the build) that allows only that page's own inline scripts, by SHA-256 hash, plus
+  the site's script files. Injected `<script>` tags, `onclick=`/`onerror=` attributes and `javascript:` links are
+  refused by the browser. The build fails if any page is missing its policy or has a script the policy doesn't list.
+  nginx's header still carries `'unsafe-inline'` only because one header serves every page; browsers apply both
+  policies, so the per-page one decides. Pages must be served exactly as built: editing the HTML on the server
+  (or a CDN that rewrites it) would break the hashes and stop the scripts.
+- No visitor input is ever written into a page. The structured data (JSON-LD) is built from the site's own data
+  and escaped (`lib/json-ld.ts`), and `npm run build` fails if any JSON-LD block contains a raw `<`.
+- Secrets: the Brevo key lives only in `/etc/nginx/lt-form-keys.conf` on the server. `.env*` files are gitignored;
+  the old `.env.local` SMTP settings are no longer used by anything.
+- Keep dependencies patched: `npm audit` before each release (0 known vulnerabilities as of 2026-12-12, Next 16.5.1).

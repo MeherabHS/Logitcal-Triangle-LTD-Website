@@ -43,13 +43,13 @@ export const assets = {
   logo: "/company_logo.png",
 
   /** Hero section background image */
-  heroImage: "/ltc-hero.jpeg",
+  heroImage: "/photos/dhaka-motijheel.jpg",
 
   /** Favicon path */
   favicon: "/icon.svg",
 
   /** Open Graph image for social sharing */
-  ogImage: "/company_logo.png",
+  ogImage: "/og.jpg",
 } as const;
 
 /* ============================================================
@@ -162,13 +162,13 @@ export const shadows = {
 
 export const contact = {
   /** Primary email */
-  email: "info@logicaltriangle.com",
+  email: "info@logicaltriangle.co",
 
   /** Sales email */
-  salesEmail: "sales@logicaltriangle.com",
+  salesEmail: "sales@logicaltriangle.co",
 
   /** Support email */
-  supportEmail: "support@logicaltriangle.com",
+  supportEmail: "support@logicaltriangle.co",
 
   /** Bangladesh phone number */
   phoneBD: "+880 1842-99-1971",
@@ -177,7 +177,7 @@ export const contact = {
   phoneUK: "+44 0203 6171244",
 
   /** Website URL */
-  website: "https://logicaltriangle.com",
+  website: "https://logicaltriangle.co",
 } as const;
 
 /* ============================================================
@@ -192,6 +192,9 @@ export interface Office {
   city: string;
   label: string;
   address: string;
+  /** Street line and postcode, for structured data */
+  street: string;
+  postcode: string;
   phone: string;
   email: string;
   isPrimary: boolean;
@@ -205,7 +208,9 @@ export const offices: readonly Office[] = [
     flag: "🇧🇩",
     city: "Dhaka",
     label: "Bangladesh Office",
-    address: "House 12, Road 5, Sector 11, Uttara, Dhaka 1230, Bangladesh",
+    address: "1286/3 Begum Rokeya Sarani, Kazipara, Dhaka, Bangladesh",
+    street: "1286/3 Begum Rokeya Sarani, Kazipara",
+    postcode: "",
     phone: contact.phoneBD,
     email: contact.email,
     isPrimary: true,
@@ -217,10 +222,11 @@ export const offices: readonly Office[] = [
     flag: "🇬🇧",
     city: "London",
     label: "UK Office",
-    address:
-      "71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom",
+    address: "124 Whitechapel Road, London E1 1JE, United Kingdom",
+    street: "124 Whitechapel Road",
+    postcode: "E1 1JE",
     phone: contact.phoneUK,
-    email: "uk@logicaltriangle.com",
+    email: "uk@logicaltriangle.co",
     isPrimary: false,
   },
 ] as const;

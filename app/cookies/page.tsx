@@ -3,11 +3,11 @@ import Link from "next/link";
 import { colors } from "@/lib/site-data/brand";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — Logical Triangle Ltd",
+  alternates: { canonical: "/cookies" },
+  title: "Cookie Policy",
   description: "Cookie Policy for Logical Triangle Ltd. Find out how we use cookies on our website.",
 };
 
-export const revalidate = 3600;
 
 export default function CookiePolicyPage() {
   return (
@@ -85,7 +85,7 @@ export default function CookiePolicyPage() {
             </h2>
             <p className="mb-6 leading-relaxed">
               If you have any questions or concerns about our use of cookies or our privacy practices, please do not hesitate to contact us at:<br />
-              Email: <Link href="mailto:info@logicaltriangle.com" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.com</Link>
+              Email: <Link href="mailto:info@logicaltriangle.co" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.co</Link>
             </p>
           </div>
         </div>

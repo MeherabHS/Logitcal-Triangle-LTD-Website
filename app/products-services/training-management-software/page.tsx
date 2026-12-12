@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, BookOpen, Users, BarChart3, Award, Monitor, ClipboardList } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "Training Management Software — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/training-management-software" },
+  title: "Training Management Software",
   description:
-    "Logical Triangle Ltd Training Management Software helps organisations plan, deliver and track training programmes, certifications and learner progress.",
+    "Plan, deliver and track training programmes, attendance, assessments and certificates in one system, from Logical Triangle Ltd.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({ alt, height = "h-64", priority = false }: { alt: string; height?: string; priority?: boolean }) {
   return (
@@ -58,6 +59,7 @@ const implementation = [
 export default function TrainingManagementPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/training-management-software" />
 
       {/* ── HERO ── */}
       <section

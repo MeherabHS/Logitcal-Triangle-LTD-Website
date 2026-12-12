@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Smartphone, Code2, Shield, Zap, RefreshCw, BarChart3 } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "Mobile Application Development — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/mobile-application-development" },
+  title: "Mobile Application Development",
   description:
-    "Logical Triangle Ltd develops custom Android, iOS and cross-platform mobile applications for businesses, healthcare organisations, NGOs and government institutions.",
+    "Custom Android, iOS and cross-platform apps for businesses, NGOs, health programmes and government, built by Logical Triangle in Dhaka.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({ alt, height = "h-64", priority = false }: { alt: string; height?: string; priority?: boolean }) {
   return (
@@ -58,6 +59,7 @@ const process = [
 export default function MobileAppDevelopmentPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/mobile-application-development" />
 
       {/* ── HERO ── */}
       <section

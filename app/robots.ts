@@ -1,23 +1,11 @@
 import type { MetadataRoute } from "next";
+import { contact } from "@/lib/site-data/brand";
 
-const baseUrl = "https://logicaltriangle.com";
+export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/private/",
-        ],
-      },
-    ],
-
-    sitemap: `${baseUrl}/sitemap.xml`,
-
-    host: baseUrl,
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
+    sitemap: `${contact.website}/sitemap.xml`,
   };
 }

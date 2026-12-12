@@ -3,11 +3,12 @@ import Link from "next/link";
 import { colors } from "@/lib/site-data/brand";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Logical Triangle Ltd",
-  description: "Terms of Service for Logical Triangle Ltd website and services.",
+  alternates: { canonical: "/terms" },
+  title: "Terms of Service",
+  description:
+    "The terms that apply when you use the Logical Triangle Ltd website and contact us through it.",
 };
 
-export const revalidate = 3600;
 
 export default function TermsOfServicePage() {
   return (
@@ -113,7 +114,7 @@ export default function TermsOfServicePage() {
             </h2>
             <p className="mb-6 leading-relaxed">
               If you have any questions regarding these Terms of Service, please contact us at:<br />
-              Email: <Link href="mailto:info@logicaltriangle.com" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.com</Link>
+              Email: <Link href="mailto:info@logicaltriangle.co" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.co</Link>
             </p>
           </div>
         </div>

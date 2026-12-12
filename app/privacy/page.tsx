@@ -3,11 +3,11 @@ import Link from "next/link";
 import { colors } from "@/lib/site-data/brand";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Logical Triangle Ltd",
+  alternates: { canonical: "/privacy" },
+  title: "Privacy Policy",
   description: "Privacy Policy for Logical Triangle Ltd. Learn how we handle and protect your data.",
 };
 
-export const revalidate = 3600;
 
 export default function PrivacyPolicyPage() {
   return (
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
               1. Introduction
             </h2>
             <p className="mb-6 leading-relaxed">
-              Logical Triangle Ltd ("we", "us", or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy informs you about how we look after your personal data when you visit our website (https://logicaltriangle.com) and tells you about your privacy rights.
+              Logical Triangle Ltd ("we", "us", or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy informs you about how we look after your personal data when you visit our website (https://logicaltriangle.co) and tells you about your privacy rights.
             </p>
             
             <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: colors.textPrimary, fontFamily: "var(--font-heading)" }}>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mb-6 leading-relaxed">
               For any privacy-related matters, you can reach Logical Triangle Ltd at:<br />
-              Email: <Link href="mailto:info@logicaltriangle.com" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.com</Link>
+              Email: <Link href="mailto:info@logicaltriangle.co" style={{ color: colors.primary }} className="hover:underline">info@logicaltriangle.co</Link>
             </p>
           </div>
         </div>

@@ -14,12 +14,12 @@ import {
 import StatsCounter from "@/components/sections/StatsCounter";
 
 export const metadata: Metadata = {
-  title: "About Us — Logical Triangle Ltd",
+  alternates: { canonical: "/about-us" },
+  title: "About Us",
   description:
-    "Logical Triangle Ltd is a UK–Bangladesh based IT company delivering custom software, ERP, mobile applications, healthcare IT, training systems and digital solutions to global standards.",
+    "Logical Triangle Ltd builds ERP, training and mobile software in Dhaka, with a London office for UK clients. A BASIS member, working since 2013.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({
   alt,
@@ -209,8 +209,8 @@ export default function AboutUsPage() {
                 className="text-base text-gray-600 leading-relaxed mb-4"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                Our team of over 200 skilled professionals combines technical
-                expertise with deep domain knowledge across multiple sectors —
+                Our team combines technical expertise with deep domain
+                knowledge across multiple sectors —
                 enabling us to build systems that are not just technically
                 sound, but deeply aligned with real-world business needs.
               </p>

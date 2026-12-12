@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back shortly | Logical Triangle Ltd</title>
+<!-- nginx's 5xx page (deploy/nginx/logicaltriangle.conf). Self-contained: shown when the site itself may be down.
+     The water-filled digits are a static copy of components/brand/WaterFill.tsx. -->
+<style>
+  :root { --blue: #0056b3; --ink: #0b1a2b; --ink2: #46556a; --line: #e3e8ef; --paper: #fafaf7; --yellow: #ffc400; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 14px clamp(20px, 5vw, 64px); }
+  header img { height: 56px; width: auto; display: block; }
+  main { flex: 1; display: grid; align-items: center; gap: 40px; padding: 64px clamp(20px, 5vw, 64px);
+    max-width: 1440px; width: 100%; margin: 0 auto; }
+  @media (min-width: 1024px) { main { grid-template-columns: 1.05fr 0.95fr; gap: 64px; } }
+  svg { width: 100%; max-width: 640px; height: auto; display: block; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+    display: flex; align-items: center; gap: 12px; }
+  .eyebrow i { width: 9px; height: 9px; background: var(--yellow); transform: rotate(45deg); }
+  h1 { margin-top: 20px; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.1; letter-spacing: -.025em; font-weight: 650; }
+  p.body { margin-top: 20px; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--ink2); }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; }
+  a.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px;
+    font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
+  a.blue { background: var(--blue); color: #fff; } a.blue:hover { background: var(--ink); }
+  a.line { border: 1px solid var(--line); color: var(--ink); } a.line:hover { border-color: var(--blue); color: var(--blue); }
+  .water { transform: translateY(96px); animation: rise 2.6s cubic-bezier(.22,.8,.24,1) both, bob 4.5s ease-in-out 2.6s infinite; }
+  .wave { animation: flow 3.4s linear infinite; }
+  .back { opacity: .75; animation-duration: 5.5s; animation-direction: reverse; }
+  @keyframes rise { from { transform: translateY(240px); } }
+  @keyframes bob { 0%, 100% { transform: translateY(96px); } 50% { transform: translateY(102px); } }
+  @keyframes flow { to { transform: translateX(-640px); } }
+  @media (prefers-reduced-motion: reduce) { .water, .wave { animation: none; } }
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Logical Triangle Ltd, home"><img src="/company_logo.png" alt="Logical Triangle Ltd"></a></header>
+<main>
+  <svg role="img" aria-label="Error 500" viewBox="0 0 640 240">
+    <defs>
+      <clipPath id="digits">
+        <text x="320" y="214" text-anchor="middle" font-size="250" font-weight="700" letter-spacing="-10"
+          font-family="Segoe UI, system-ui, sans-serif">500</text>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#digits)">
+      <rect width="640" height="240" fill="#DCE8F6"/>
+      <g class="water">
+        <path class="wave back" fill="#7FB2E5" transform="translate(0 -6)"
+          d="M0 14 Q40 0 80 14 T160 14 T240 14 T320 14 T400 14 T480 14 T560 14 T640 14 T720 14 T800 14 T880 14 T960 14 T1040 14 T1120 14 T1200 14 T1280 14 V320 H0 Z"/>
+        <path class="wave" fill="#0056B3"
+          d="M0 14 Q40 0 80 14 T160 14 T240 14 T320 14 T400 14 T480 14 T560 14 T640 14 T720 14 T800 14 T880 14 T960 14 T1040 14 T1120 14 T1200 14 T1280 14 V320 H0 Z"/>
+      </g>
+    </g>
+  </svg>
+  <div>
+    <p class="eyebrow"><i></i> Error 500</p>
+    <h1>We are fixing something. Back shortly.</h1>
+    <p class="body">The site is having trouble right now. Please try again in a few minutes, or email
+      info@logicaltriangle.co and we will get back to you.</p>
+    <div class="actions">
+      <a class="btn blue" href="/">Try the homepage</a>
+      <a class="btn line" href="mailto:info@logicaltriangle.co">Email us</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

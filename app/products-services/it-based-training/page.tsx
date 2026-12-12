@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Monitor, Users, Award, BookOpen, Cpu, BarChart3 } from "lucide-react";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 
 export const metadata: Metadata = {
-  title: "IT Based Training — Logical Triangle Ltd",
+  alternates: { canonical: "/products-services/it-based-training" },
+  title: "IT Based Training",
   description:
-    "Logical Triangle Ltd delivers professional IT training programmes for individuals, corporate teams and institutions — covering software, systems, digital skills and technology fundamentals.",
+    "Practical IT training from Logical Triangle: ERP and software user training, digital skills and IT fundamentals for teams and institutions.",
 };
 
-export const revalidate = 3600;
 
 function ServiceImage({ alt, height = "h-64", priority = false }: { alt: string; height?: string; priority?: boolean }) {
   return (
@@ -65,6 +66,7 @@ const process = [
 export default function ITBasedTrainingPage() {
   return (
     <main id="main-content" role="main">
+      <ServiceJsonLd href="/products-services/it-based-training" />
       <section
         className="relative overflow-hidden pt-32 pb-20"
         style={{ background: "linear-gradient(180deg, #071B2F 0%, #0B1F33 100%)" }}
