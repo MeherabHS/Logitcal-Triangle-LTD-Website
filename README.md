@@ -34,6 +34,22 @@ It plays once per browser session, never blocks clicks, and is skipped for peopl
 
 ![Full homepage](./screenshots/homepage-full.jpg)
 
+### Inner pages
+
+Every page shares the homepage's look: a blue hero with a breadcrumb and a photo, hairline grids instead of
+icon cards, and a closing call to action worded for that page. Five of the six service pages are built from one template
+(`components/page/ServiceTemplate.tsx`) with each page's own content; ERP, the main product, has its own page.
+
+| About | Clients |
+| --- | --- |
+| ![About page](./screenshots/about.jpg) | ![Clients page](./screenshots/clients.jpg) |
+| **ERP** | **Mobile apps** |
+| ![ERP page](./screenshots/erp.jpg) | ![Mobile app development page](./screenshots/mobile-apps.jpg) |
+
+The full ERP page: overview, seven modules, the problems it fixes, a six-step rollout and who it is for.
+
+![Full ERP page](./screenshots/erp-full.jpg)
+
 ### On phones
 
 Two columns wherever the content fits: client sectors, offices, footer links.
@@ -74,6 +90,7 @@ The 404 and 500 pages show their status digits filling with water.
 
 ```
 app/                 pages (home, about, contact, clients, six service pages, legal, 404/500)
+components/page/     inner-page hero, section header, service template, legal header
 components/home/     homepage sections
 components/brand/    logo and mark (SVG), door reveal, water-fill digits, error view
 components/layout/   nav and footer

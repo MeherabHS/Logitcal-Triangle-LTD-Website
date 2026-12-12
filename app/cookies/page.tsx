@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import LegalHeader from "@/components/page/LegalHeader";
 import { colors } from "@/lib/site-data/brand";
 
 export const metadata: Metadata = {
@@ -12,45 +13,10 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <main id="main-content" role="main">
-      <section
-        className="relative overflow-hidden pt-32 pb-20"
-        style={{
-          background: `linear-gradient(180deg, ${colors.darkBg} 0%, ${colors.darkBgAlt} 100%)`,
-        }}
-        aria-label="Cookie Policy Header"
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(0,86,179,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,86,179,0.06) 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1
-            className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            Cookie <span style={{ color: colors.accent }}>Policy</span>
-          </h1>
-
-          <p
-            className="text-base leading-relaxed mx-auto"
-            style={{
-              color: colors.textOnDark,
-              fontFamily: "var(--font-body)",
-              maxWidth: "480px",
-            }}
-          >
-            Last Updated: August 2026
-          </p>
-        </div>
-      </section>
+      <LegalHeader title="Cookie Policy" updated="August 2026" />
 
       <section className="py-16 bg-white" aria-label="Cookie Policy Content">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="wrap"><div className="max-w-3xl">
           <div className="prose prose-lg max-w-none" style={{ color: colors.textSecondary, fontFamily: "var(--font-body)" }}>
             <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: colors.textPrimary, fontFamily: "var(--font-heading)" }}>
               1. Our Stance on Cookies
@@ -89,6 +55,7 @@ export default function CookiePolicyPage() {
             </p>
           </div>
         </div>
+      </div>
       </section>
     </main>
   );

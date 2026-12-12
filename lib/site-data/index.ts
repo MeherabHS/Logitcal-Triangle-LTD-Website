@@ -9,7 +9,6 @@
  * @example
  * import { brand, assets, contact, offices } from "@/lib/site-data";
  * import { getActiveClients, getMarqueeClients } from "@/lib/site-data";
- * import { getHomepageStats, getCompactStats } from "@/lib/site-data";
  * import { getNavServices, getHomepageServices } from "@/lib/site-data";
  */
 
@@ -37,17 +36,6 @@ export {
   type Client,
 } from "./clients";
 
-// Stats data
-export {
-  stats,
-  getHomepageStats,
-  getPortfolioStats,
-  getStatById,
-  formatStatValue,
-  getCompactStats,
-  type Stat,
-  type CompactStat,
-} from "./stats";
 
 // Services data
 export {
